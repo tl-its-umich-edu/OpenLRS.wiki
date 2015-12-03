@@ -71,6 +71,8 @@ Make sure Default VPC has DNS Hostnames enabled
         sudo apt-get -y install oracle-java8-installer
         sudo apt-get -y install oracle-java8-set-default
 
+        git clone https://github.com/IMSGlobal/caliper-java.git; cd caliper-java; mvn install
+
 4. Clone OpenLRS app & run 
 
         git clone https://github.com/Apereo-Learning-Analytics-Initiative/OpenLRS.git
