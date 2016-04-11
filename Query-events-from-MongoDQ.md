@@ -1,0 +1,25 @@
+The JSON returned by this MongoDB query:
+
+```javascript
+db.event.find().sort({_id:-1}).limit(1)
+```
+
+Contains all 10 fields of the last document inserted into the `event` collection.  Only one of those fields, `raw`, contains the Caliper event JSON.  Interestingly, one of the field, `_id`, the MongoDB internal ID, shows values like `ObjectId("570b9d99e4b037b6eb937d7f")`, which is not valid JSON.
+
+To see only the Caliper event JSON (the value of the "raw" field), a more specific query is required:
+
+```javascript
+db.event.find().sort({_id:-1}).limit(1).toArray()[0]['raw']
+```
+
+The backslashes that escape the quotes within the JSON are not shown, since this is the raw value.
+
+To display this JSON in a somewhat pretty format, add a call to `JSON.parse()`:
+
+```javascript
+JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0]['raw'])
+```
+
+FWIW, I find the following JSON formatter and validator to be nicer than jsonprettyprint.com:
+
+https://jsonformatter.curiousconcept.com/
