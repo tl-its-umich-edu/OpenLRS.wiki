@@ -4,7 +4,7 @@ The JSON returned by this MongoDB query:
 db.event.find().sort({_id:-1}).limit(1)
 ```
 
-Contains all 10 fields of the last document inserted into the `event` collection.  Only one of those fields, `raw`, contains the Caliper event JSON.  Interestingly, one of the field, `_id`, the MongoDB internal ID, shows values like `ObjectId("570b9d99e4b037b6eb937d7f")`, which is not valid JSON.
+Contains all 10 fields of the last document inserted into the `event` collection.  Only one of those fields, `raw`, contains the Caliper event JSON.  Interestingly, one of the fields, `_id`, the MongoDB internal ID, shows values like `ObjectId("570b9d99e4b037b6eb937d7f")`, which is not valid JSON.
 
 To see only the Caliper event JSON (the value of the "raw" field), a more specific query is required:
 
