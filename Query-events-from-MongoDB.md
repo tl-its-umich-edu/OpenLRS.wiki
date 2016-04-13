@@ -43,7 +43,8 @@ The JSON formatter and validator at [https://jsonformatter.curiousconcept.com/](
 To retrieve the twenty most recent Caliper events and assign them to an array named `recentEvents`:
 
 ```javascript
-recentEvents = db.event.find().sort({_id:-1}).limit(20).toArray().map(function(x){return JSON.parse(x.raw)});
+recentEvents = db.event.find().sort({_id:-1}).limit(20).toArray().
+    map(function(x){return JSON.parse(x.raw)});
 ```
 
 To print the contents of `recentEvents` as neatly formatted JSON:
