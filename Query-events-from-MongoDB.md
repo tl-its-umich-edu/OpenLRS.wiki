@@ -1,3 +1,9 @@
+## The MongoDB shell interface
+
+MongoDB includes an interactive interface called `mongo` for use from a shell prompt.  As explained in the `man` page for `mongo`:
+
+>mongo  is  an  interactive JavaScript shell interface to MongoDB, which provides a powerful interface for systems administrators as well  as  a way  for  developers  to  test queries and operations directly with the database. mongo also provides a fully functional JavaScript environment for use with a MongoDB.
+
 ## Connecting to the OpenLRS MongoDB
 
 At a shell prompt, enter:
