@@ -59,7 +59,7 @@ print(recentEventsJson);
 
 > ### Alternate method
 >
-> More JavaScript is required to return multiple Caliper events. The following prints a JSON array of the 20 most recent events:
+> Retrieving multiple Caliper events can be done in various ways.  Instead of working with events as native data types and objects, this alternate method demonstrates treating them as strings.  As in the previous example, this method retrieves the twenty most recent Caliper events, but it prints them directly to the console instead of storing them in an array:
 >
 > ```javascript
 > function printRaw(element, index) { 
