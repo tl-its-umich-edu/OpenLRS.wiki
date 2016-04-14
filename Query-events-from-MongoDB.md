@@ -57,23 +57,23 @@ recentEventsJson = tojson(recentEvents);
 print(recentEventsJson);
 ```
 
-### Alternate method
-
-More JavaScript is required to return multiple Caliper events. The following prints a JSON array of the 20 most recent events:
-
-```javascript
-function printRaw(element, index, array) { 
-   if (index > 0) { 
-     print(','); 
-   } 
-   print(JSON.parse(tojson(element.raw))); 
-} 
-
-db = db.getSiblingDB('openlrs'); // Only necessary if not already connected to DB
-cursor = db.event.find().sort({_id:-1}).limit(20).toArray(); 
-
-print('['); 
-cursor.forEach(printRaw); 
-print (']'); 
-```
+> ### Alternate method
+>
+> More JavaScript is required to return multiple Caliper events. The following prints a JSON array of the 20 most recent events:
+>
+> ```javascript
+> function printRaw(element, index) { 
+>    if (index > 0) { 
+>      print(','); 
+>    } 
+>    print(element.raw); 
+> } 
+>
+> db = db.getSiblingDB('openlrs'); // Only necessary if not already connected to DB
+> cursor = db.event.find().sort({_id:-1}).limit(20).toArray(); 
+>
+> print('['); 
+> cursor.forEach(printRaw); 
+> print (']'); 
+> ```
 
