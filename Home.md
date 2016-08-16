@@ -24,7 +24,7 @@ Make sure Default VPC has DNS Hostnames enabled
          - create new, named security group (inbound port 443 from anywhere)
          - update openlrs-app security group - port 8080 restricted to load balancer
    
-3. Create EC2 instance (mongo/redis)
+3. Create EC2 instance (MongoDB/Redis)
 
          - Number of instances: 1
          - Network: default VPC
@@ -43,7 +43,7 @@ Make sure Default VPC has DNS Hostnames enabled
 
 ## Mongo, Redis and OpenLRS Install 
 
-1. Install mongo & redis 
+1. Install MongoDB & Redis 
 
         sudo apt-get update
         sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
@@ -52,7 +52,7 @@ Make sure Default VPC has DNS Hostnames enabled
         sudo apt-get install -y mongodb-org
         sudo apt-get install -y redis-server
 
-2. Configure mongo & redis
+2. Configure MongoDB & Redis
 
         # update /etc/redis/redis.conf 'bind' with private aws IP address of redis-mongo server (bind 127.0.0.1 172.30.0.122)
         # update /etc/mongod.conf 'bindIp' with private aws IP address of redis-mongo server (e.g. bindIp: 127.0.0.1,172.30.0.122 )
@@ -80,11 +80,10 @@ Make sure Default VPC has DNS Hostnames enabled
 
         # update application.properties
         server.address = public dns of ec2 openlrs-app server
-        spring.redis.host=private dns of ec2 redis server
-        spring.data.mongodb.host=private dns of ec2 mongo server
+        spring.redis.host=private dns of ec2 Redis server
+        spring.data.mongodb.host=private dns of ec2 MongoDB server
 
         # unit tests fail with modified application.properties file - ignore
         mvn -Dmaven.test.skip=true clean package
 
         nohup mvn spring-boot:run > openlrs.log &
-
