@@ -36,7 +36,16 @@ To display this JSON neatly formatted, add a call to `JSON.parse()`:
 JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw);
 ```
 
-The JSON formatter and validator at [https://jsonformatter.curiousconcept.com/](https://jsonformatter.curiousconcept.com/) is very helpful if you don't have a JSON tool installed locally.
+Attributes of the JSON are accessible as they would be in ordinary JavaScript.  For example, to get the timestamp from the most recent Caliper event, use either of the following:
+
+```javascript
+JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw).eventTime;
+JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw)['eventTime'];
+```
+
+The second form is useful if the attribute name contains characters that may be interpreted as JavaScript operators.  For example, attribute names like `@context` or `phone-number` should be referenced as an index, not an object attribute.
+
+The JSON formatter and validator at [https://jsonformatter.curiousconcept.com/](https://jsonformatter.curiousconcept.com/) can be very helpful if you don't have a JSON tool installed locally.
 
 ## Retrieve an array of Caliper events
 
