@@ -12,6 +12,12 @@ At a shell prompt, enter:
 mongo openlrs
 ```
 
+Usually, connections to the MongoDB server are made from the OpenLRS server.  This command works from there:
+
+```sh
+mongo ip-172-30-0-82.ec2.internal/openlrs
+```
+
 ## Retrieve a single Caliper event
 
 The JSON returned by this query:
