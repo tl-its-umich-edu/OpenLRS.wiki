@@ -20,6 +20,17 @@ mongo ip-172-30-0-82.ec2.internal/openlrs
 
 ## Retrieve a single Caliper event
 
+
+> ***
+> ⚠️
+> > > _**WARNING:**_
+> > > * JSON objects returned from a simple query of OpenLRS' MongoDB are _**NOT**_ valid Caliper objects.
+> > > * Caliper data is contained within the `raw` attribute only.
+> > > * Other attributes (e.g., `_id`, `_class`, `eventFormatType`, etc.) are OpenLRS-specific internal metadata that do not pertain to the user actions that caused the Caliper event to be generated.
+>
+> ⚠️
+> ***
+
 The JSON returned by this query:
 
 ```javascript
