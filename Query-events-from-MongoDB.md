@@ -31,6 +31,8 @@ mongo ip-172-30-0-82.ec2.internal/openlrs
 > ⚠️
 > ***
 
+### Retrieve last document in collection
+
 The JSON returned by this query:
 
 ```javascript
@@ -38,6 +40,8 @@ db.event.find().sort({_id:-1}).limit(1);
 ```
 
 Contains all ten fields of the last document stored in the `event` collection.  Only one of those fields, `raw`, contains the Caliper event JSON.  (Interestingly, one of the fields, `_id`, the MongoDB internal ID, shows values like `ObjectId("570b9d99e4b037b6eb937d7f")`, which is not valid JSON.)
+
+### Retrieve raw JSON of last Caliper event in collection
 
 To see only the Caliper event JSON (the value of the `raw` field), a more specific query is required:
 
@@ -47,12 +51,16 @@ db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw;
 
 The backslashes that escape the quotes within the JSON of the previous example aren't used here, since this is the raw string value.
 
+### Retrieve raw JSON of last Caliper event in collection, with formatting
+
 To display this JSON neatly formatted, add a call to `JSON.parse()`:
 
 ```javascript
 JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw);
 ```
 
+### Retrieve specific attributes of last Caliper event in collection
+ 
 Attributes of the JSON are accessible as they would be in ordinary JavaScript.  For example, to get the timestamp from the most recent Caliper event, use either of the following:
 
 ```javascript
@@ -64,7 +72,7 @@ The second form is useful if the attribute name contains characters that may be 
 
 The JSON formatter and validator at [https://jsonformatter.curiousconcept.com/](https://jsonformatter.curiousconcept.com/) can be very helpful if you don't have a JSON tool installed locally.
 
-## Retrieve an array of Caliper events
+## Retrieve an array of multiple Caliper events
 
 To retrieve the twenty most recent Caliper events and assign them to an array named `recentEvents`:
 
@@ -82,23 +90,3 @@ printjson(recentEvents);
 recentEventsJson = tojson(recentEvents);
 print(recentEventsJson);
 ```
-
-> ### Alternate method
->
-> Retrieving multiple Caliper events can be done in various ways.  Instead of working with events as native data types and objects, this alternate method demonstrates treating them as strings.  As in the previous example, this method retrieves the twenty most recent Caliper events, but it prints them directly to the console instead of storing them in an array:
->
-> ```javascript
-> function printRaw(element, index) { 
->    if (index > 0) { 
->      print(','); 
->    } 
->    print(element.raw); 
-> } 
->
-> db = db.getSiblingDB('openlrs'); // Only necessary if not already connected to DB
-> cursor = db.event.find().sort({_id:-1}).limit(20).toArray(); 
->
-> print('['); 
-> cursor.forEach(printRaw); 
-> print (']'); 
-> ```
