@@ -52,10 +52,20 @@ Make sure Default VPC has DNS Hostnames enabled
 
 2. Configure MongoDB & Redis
 
-        # update /etc/redis/redis.conf 'bind' with private aws IP address of redis-mongo server (bind 127.0.0.1 172.30.0.122)
-        # update /etc/mongod.conf 'bindIp' with private aws IP address of redis-mongo server (e.g. bindIp: 127.0.0.1,172.30.0.122 )
+    * Update `/etc/redis/redis.conf` `bind` directive with the **_private_** IP address of redis-mongo EC2 instance.  E.g.: 
+    
+        `bind 127.0.0.1 172.xxx.yyy.zzz`
+
+    * Update `/etc/mongod.conf` `bindIp` directive with the **_private_** IP address of redis-mongo EC2 instance.  E.g.: 
+    
+        `bindIp: 127.0.0.1,172.xxx.yyy.zzz`
+
+    * Start (or restart) the services:
+    
+        ```
         sudo service redis-server restart
         sudo service mongod restart
+        ```
 
 3. Install application pre-reqs
 
