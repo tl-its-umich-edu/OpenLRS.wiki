@@ -4,7 +4,7 @@ MongoDB includes an interactive interface called `mongo` for use from a shell pr
 
 >mongo  is  an  interactive JavaScript shell interface to MongoDB, which provides a powerful interface for systems administrators as well  as  a way  for  developers  to  test queries and operations directly with the database. mongo also provides a fully functional JavaScript environment for use with a MongoDB.
 
-## Connecting to the OpenLRS MongoDB
+### Connecting to the OpenLRS MongoDB
 
 At a shell prompt, enter:
 
@@ -18,7 +18,7 @@ Usually, connections to the MongoDB server are made from the OpenLRS server.  Th
 mongo ip-172-30-0-82.ec2.internal/openlrs
 ```
 
-## Retrieve a single Caliper event
+### Retrieve a single Caliper event
 
 
 > ***
@@ -31,7 +31,7 @@ mongo ip-172-30-0-82.ec2.internal/openlrs
 > ⚠️
 > ***
 
-### Retrieve last document in collection
+#### Retrieve last document in collection
 
 The JSON returned by this query:
 
@@ -41,7 +41,7 @@ db.event.find().sort({_id:-1}).limit(1);
 
 Contains all ten fields of the last document stored in the `event` collection.  Only one of those fields, `raw`, contains the Caliper event JSON.  (Interestingly, one of the fields, `_id`, the MongoDB internal ID, shows values like `ObjectId("570b9d99e4b037b6eb937d7f")`, which is not valid JSON.)
 
-### Retrieve raw JSON of last Caliper event in collection
+#### Retrieve raw JSON of last Caliper event in collection
 
 To see only the Caliper event JSON (the value of the `raw` field), a more specific query is required:
 
@@ -51,7 +51,7 @@ db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw;
 
 The backslashes that escape the quotes within the JSON of the previous example aren't used here, since this is the raw string value.
 
-### Retrieve raw JSON of last Caliper event in collection, with formatting
+#### Retrieve raw JSON of last Caliper event in collection, with formatting
 
 To display this JSON neatly formatted, add a call to `JSON.parse()`:
 
@@ -59,7 +59,7 @@ To display this JSON neatly formatted, add a call to `JSON.parse()`:
 JSON.parse(db.event.find().sort({_id:-1}).limit(1).toArray()[0].raw);
 ```
 
-### Retrieve specific attributes of last Caliper event in collection
+#### Retrieve specific attributes of last Caliper event in collection
  
 Attributes of the JSON are accessible as they would be in ordinary JavaScript.  For example, to get the timestamp from the most recent Caliper event, use either of the following:
 
@@ -72,7 +72,7 @@ The second form is useful if the attribute name contains characters that may be 
 
 The JSON formatter and validator at [https://jsonformatter.curiousconcept.com/](https://jsonformatter.curiousconcept.com/) can be very helpful if you don't have a JSON tool installed locally.
 
-## Retrieve an array of multiple Caliper events
+### Retrieve an array of multiple Caliper events
 
 To retrieve the twenty most recent Caliper events and assign them to an array named `recentEvents`:
 
@@ -89,4 +89,12 @@ printjson(recentEvents);
 // Alternatively, assign the JSON to a variable for use later
 recentEventsJson = tojson(recentEvents);
 print(recentEventsJson);
+```
+
+## Non-interactive batch queries
+
+If an interactive shell isn't needed, then the `--quiet` and `--eval` options of the `mongo` CLI are helpful:
+
+```bash
+mongo --quiet openlrs --eval 'printjson(JSON.parse(db.event.find().sort({_id:-1}).limit(1)[0].raw))'
 ```
